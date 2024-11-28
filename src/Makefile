@@ -1,30 +1,44 @@
-CC = gcc
-CFLAGS = -std=c++17 -Wall -Werror -Wextra -I.
+.PHONY: all s21_matrix_oop.a test clang_format clang_check valgrind clean
 
-SRCS := $(wildcard Matrix/*.cpp)
-OBJS := $(patsubst Matrix/%.cpp,OBJ/%.o,$(SRCS))
-OBJ_DIR = OBJ
+CC = g++
+FLAGS = -Wall -Wextra -Werror -std=c++17
+FLAG_GTEST = -lgtest -lgtest_main -pthread
 
-EXCLUDE = --exclude "Tests/*" --exclude "S21Matrix/Checks/*" --exclude "S21Matrix/Constructors/CreateMatrix.cpp" \
---exclude "S21Matrix/Display/*" --exclude "S21Matrix/Fillers/*"
+SRC = matrix/s21_matrix_oop.cpp
+HEADER = matrix/s21_matrix_oop.h
+OBJECTS = s21_matrix_oop.o
 
-all: s21_matrix_oop.a
+LIB_NAME = s21_matrix_oop.a
+TEST_SRC = tests.cpp
+TEST_EXEC = test
 
-s21_matrix_oop.a: $(OBJS)
-	ar rcs $@ $^
+all: $(LIB_NAME)
 
-$(OBJ_DIR)/%.o: S21Matrix/%.cpp
-	mkdir -p $(OBJ_DIR)
-	$(CC) $(CFLAGS) -c $< -o $@
+$(LIB_NAME): $(SRC) $(HEADER)
+	$(CC) $(FLAGS) -c $(SRC)
+	ar rcs $(LIB_NAME) $(OBJECTS)
+	ranlib $(LIB_NAME)
+	rm *.o
 
-clang:
-	clang-format -n S21Matrix/*.hpp S21Matrix/**/*.cpp Tests/*.cpp
+test: clean $(TEST_SRC) $(LIB_NAME)
+	$(CC) $(FLAGS) $(TEST_SRC) $(LIB_NAME) -o $(TEST_EXEC) $(FLAG_GTEST)
+	./$(TEST_EXEC)
 
-test:
-	gcc  --coverage -I. ./Tests/main.cpp S21Matrix/**/*.cpp -o test -lgtest -lstdc++ -lm
-	./test
-	~/.local/bin/gcovr -r . $(EXCLUDE) --html --html-details -o test.html
-	google-chrome test.html
+clang_format:
+	@echo "Running clang-format"
+	cp ../materials/linters/.clang-format .clang-format
+	clang-format -i *.cpp *.h
+	rm -f .clang-format
+
+clang_check:
+	@echo "Running clang-check"
+	cp ../materials/linters/.clang-format .clang-format
+	clang-format -n *.cpp *.h
+	rm -f .clang-format
+
+valgrind: clean $(TEST_SRC) $(LIB_NAME)
+	$(CC) $(FLAGS) $(TEST_SRC) $(LIB_NAME) -o $(TEST_EXEC) $(FLAG_GTEST)
+	valgrind --tool=memcheck --leak-check=yes ./$(TEST_EXEC)
 
 clean:
-	rm -rf $(OBJ_DIR) *.a test *.gcda *gcno *css *html
+	rm -rf *.o *.gcno *.a *.gcda $(TEST_EXEC)
