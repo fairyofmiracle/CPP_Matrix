@@ -1,14 +1,14 @@
-.PHONY: all s21_matrix_oop.a test clang_format clang_check valgrind clean
+.PHONY: all matrix_oop.a test clang_format clang_check valgrind clean
 
 CC = g++
 FLAGS = -Wall -Wextra -Werror -std=c++17
 FLAG_GTEST = -lgtest -lgtest_main -pthread
 
-SRC = matrix/s21_matrix_oop.cpp
-HEADER = matrix/s21_matrix_oop.h
-OBJECTS = s21_matrix_oop.o
+SRC = matrix_oop.cpp
+HEADER = matrix_oop.h
+OBJECTS = matrix_oop.o
 
-LIB_NAME = s21_matrix_oop.a
+LIB_NAME = matrix_oop.a
 TEST_SRC = tests.cpp
 TEST_EXEC = test
 

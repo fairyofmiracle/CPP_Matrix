@@ -1,11 +1,11 @@
-#ifndef S21_MATRIX_OOP_H
-#define S21_MATRIX_OOP_H
+#ifndef MATRIX_OOP_H
+#define MATRIX_OOP_H
 
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
 
-class S21Matrix {
+class Matrix {
  private:
   // Attributes
   int rows_, cols_;  // Rows and columns
@@ -13,57 +13,57 @@ class S21Matrix {
   const double EPS{1e-6};
 
   // Приватная функция для создания матрицы
-  void S21CreateMatrix(int rows, int cols);
+  void CreateMatrix(int rows, int cols);
 
   // Приватная функция для пересоздания матрицы
   void ResizeMatrix(int new_rows, int new_cols);
 
   // Приватная функция для получение минора
-  S21Matrix GetMinor(int row, int col) const;
+  Matrix GetMinor(int row, int col) const;
 
  public:
   // Базовый конструктор
-  S21Matrix();
+  Matrix();
 
   // Параметризированный конструктор
-  S21Matrix(int rows, int cols);
+  Matrix(int rows, int cols);
 
   // Конструктор копирования
-  S21Matrix(const S21Matrix& other);
+  Matrix(const Matrix& other);
 
   // Конструктор переноса
-  S21Matrix(S21Matrix&& other);
+  Matrix(Matrix&& other);
 
   // Деструктор
-  ~S21Matrix();
+  ~Matrix();
 
   // methods
   // Проверяет матрицы на равенство между собой
-  bool EqMatrix(const S21Matrix& other);
+  bool EqMatrix(const Matrix& other);
 
   // Прибавляет вторую матрицу к текущей
-  void SumMatrix(const S21Matrix& other);
+  void SumMatrix(const Matrix& other);
 
   // Вычитает из текущей матрицы другую
-  void SubMatrix(const S21Matrix& other);
+  void SubMatrix(const Matrix& other);
 
   // Умножает текущую матрицу на число
   void MulNumber(const double num);
 
   // Умножает текущую матрицу на вторую
-  void MulMatrix(const S21Matrix& other);
+  void MulMatrix(const Matrix& other);
 
   // Создает новую транспонированную матрицу из текущей и возвращает ее
-  S21Matrix Transpose();
+  Matrix Transpose();
 
   // Вычисляет матрицу алгебраических дополнений текущей матрицы и возвращает ее
-  S21Matrix CalcComplements();
+  Matrix CalcComplements();
 
   // Вычисляет и возвращает определитель текущей матрицы
   double Determinant();
 
   //Вычисляет и возвращает обратную матрицу
-  S21Matrix InverseMatrix();
+  Matrix InverseMatrix();
 
   // Accessor and Mutator
 
@@ -74,19 +74,19 @@ class S21Matrix {
 
   // operators
 
-  S21Matrix operator+(const S21Matrix& other);
-  S21Matrix operator-(const S21Matrix& other);
-  S21Matrix& operator=(const S21Matrix& other);
-  S21Matrix& operator=(S21Matrix&& other);
-  S21Matrix operator*(const double num);
-  friend S21Matrix operator*(const double num, S21Matrix& matrix);
-  S21Matrix operator*(const S21Matrix& other);
-  bool operator==(const S21Matrix& other);
-  S21Matrix& operator+=(const S21Matrix& other);
-  S21Matrix& operator-=(const S21Matrix& other);
-  S21Matrix& operator*=(const S21Matrix& other);
-  S21Matrix& operator*=(double num);
+  Matrix operator+(const Matrix& other);
+  Matrix operator-(const Matrix& other);
+  Matrix& operator=(const Matrix& other);
+  Matrix& operator=(Matrix&& other);
+  Matrix operator*(const double num);
+  friend Matrix operator*(const double num, Matrix& matrix);
+  Matrix operator*(const Matrix& other);
+  bool operator==(const Matrix& other);
+  Matrix& operator+=(const Matrix& other);
+  Matrix& operator-=(const Matrix& other);
+  Matrix& operator*=(const Matrix& other);
+  Matrix& operator*=(double num);
   double& operator()(int i, int j);
 };
 
-#endif  // S21_MATRIX_OOP_H
+#endif  // MATRIX_OOP_H

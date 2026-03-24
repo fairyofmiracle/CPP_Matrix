@@ -54,3 +54,7 @@ dkms.conf
 .DS_Store
 .DS_Store?
 ._*
+
+# IDE files
+.vs/
+.vscode/
